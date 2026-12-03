@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-GastosApplication<gastos>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.appgastos.gastos.GastosApplication",
+            "projectName": "gastos",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
