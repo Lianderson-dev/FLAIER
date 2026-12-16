@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLAIER</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>FLAIER</h1>
+    <div>
+      <span id="apelido"></span>
+      <button id="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 id="titulo-form">Nova transação</h2>
+    <form id="form-transacao">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" required>
+
+      <label for="descricao">Descrição</label>
+      <input type="text" id="descricao">
+
+      <label for="valor">Valor</label>
+      <input type="number" id="valor" step="0.01" min="0.01" required>
+
+      <label for="tipo">Tipo</label>
+      <select id="tipo" required>
+        <option value="GASTO">Gasto</option>
+        <option value="GANHO">Ganho</option>
+      </select>
+
+      <label for="data">Data</label>
+      <input type="date" id="data" required>
+
+      <label for="categoria">Categoria</label>
+      <select id="categoria">
+        <option value="">Sem categoria</option>
+      </select>
+
+      <button type="submit" id="btn-salvar">Cadastrar</button>
+      <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+      <p id="mensagem-form"></p>
+    </form>
+
+    <h2>Transações</h2>
+    <p id="mensagem"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Título</th>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="corpo-tabela"></tbody>
+    </table>
+  </main>
+  
+    <div id="modal-excluir" class="modal" hidden>
+    <div class="modal-caixa">
+      <p>Deseja realmente excluir esta transação?</p>
+      <div class="modal-botoes">
+        <button type="button" id="btn-confirmar-exclusao">Sim, excluir</button>
+        <button type="button" id="btn-cancelar-exclusao">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
