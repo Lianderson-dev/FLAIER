@@ -261,6 +261,7 @@ document.getElementById("btn-cancelar-exclusao").addEventListener("click", fecha
 campoData.value = dataDeHoje();
 carregarCategorias();
 carregarTransacoes();
+carregarAvisosContas();
 
 function atualizarResumo(transacoes) {
   let totalGanhos = 0;
@@ -353,3 +354,50 @@ function totaisPorMes(tipo, quantidadeMeses) {
 }
 
 document.getElementById("periodo").addEventListener("change", atualizarGraficos);
+
+function diasParaVencer(dataTexto) {
+  const partes = dataTexto.split("-");
+  const vencimento = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+  const hoje = new Date();
+  const hojeZerado = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  return Math.round((vencimento - hojeZerado) / 86400000);
+}
+
+async function carregarAvisosContas() {
+  const caixa = document.getElementById("avisos-contas");
+
+  try {
+    const resposta = await fetch("/contas", {
+      headers: { "Authorization": "Bearer " + token }
+    });
+
+    if (!resposta.ok) {
+      return;
+    }
+
+    const contas = await resposta.json();
+    const pendentes = contas.filter((c) => !c.pago && diasParaVencer(c.dataVencimento) <= 3);
+
+    caixa.innerHTML = "";
+
+    pendentes.forEach((c) => {
+      const dias = diasParaVencer(c.dataVencimento);
+      const aviso = document.createElement("p");
+      aviso.className = dias < 0 ? "aviso aviso-vencida" : "aviso";
+
+      let situacao = "vence em " + dias + " dias";
+      if (dias < 0) {
+        situacao = "vencida";
+      } else if (dias === 0) {
+        situacao = "vence hoje";
+      } else if (dias === 1) {
+        situacao = "vence amanhã";
+      }
+
+      aviso.textContent = "Conta a pagar: " + c.titulo + " (" + formatarValor(c.valor) + ") - " + situacao + ", em " + formatarData(c.dataVencimento);
+      caixa.appendChild(aviso);
+    });
+  } catch (erro) {
+    // sem aviso se não conseguir carregar
+  }
+}
