@@ -178,6 +178,9 @@ async function carregarTransacoes() {
 
     const transacoes = await resposta.json();
     mostrarTransacoes(transacoes);
+    atualizarResumo(transacoes);
+    todasTransacoes = transacoes;
+    atualizarGraficos();
   } catch (erro) {
     mensagem.textContent = "Não foi possível carregar as transações";
   }
@@ -258,3 +261,95 @@ document.getElementById("btn-cancelar-exclusao").addEventListener("click", fecha
 campoData.value = dataDeHoje();
 carregarCategorias();
 carregarTransacoes();
+
+function atualizarResumo(transacoes) {
+  let totalGanhos = 0;
+  let totalGastos = 0;
+
+  for (const t of transacoes) {
+    if (t.tipo === "GANHO") {
+      totalGanhos += Number(t.valor);
+    } else if (t.tipo === "GASTO") {
+      totalGastos += Number(t.valor);
+    }
+  }
+
+  const saldo = totalGanhos - totalGastos;
+  const formato = { style: "currency", currency: "BRL" };
+
+  document.getElementById("totalGanhos").textContent = totalGanhos.toLocaleString("pt-BR", formato);
+  document.getElementById("totalGastos").textContent = totalGastos.toLocaleString("pt-BR", formato);
+  document.getElementById("saldo").textContent = saldo.toLocaleString("pt-BR", formato);
+}
+let todasTransacoes = [];
+let graficoGeral = null;
+
+function atualizarGraficos() {
+  if (graficoGeral) {
+    graficoGeral.destroy();
+  }
+
+  const quantidade = Number(document.getElementById("periodo").value);
+  const ganhos = totaisPorMes("GANHO", quantidade);
+  const gastos = totaisPorMes("GASTO", quantidade);
+
+  graficoGeral = new Chart(document.getElementById("graficoGeral"), {
+    type: "line",
+    data: {
+      labels: ganhos.map((m) => m.rotulo),
+      datasets: [
+        {
+          label: "Ganhos",
+          data: ganhos.map((m) => m.total),
+          borderColor: "#2e9e5b",
+          backgroundColor: "#2e9e5b",
+          tension: 0.3,
+          pointRadius: 4
+        },
+        {
+          label: "Gastos",
+          data: gastos.map((m) => m.total),
+          borderColor: "#d64545",
+          backgroundColor: "#d64545",
+          tension: 0.3,
+          pointRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+
+const nomesMeses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+function totaisPorMes(tipo, quantidadeMeses) {
+  const hoje = new Date();
+  const meses = [];
+
+  for (let i = quantidadeMeses - 1; i >= 0; i--) {
+    const d = new Date(hoje.getFullYear(), hoje.getMonth() - i, 1);
+    meses.push({
+      chave: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"),
+      rotulo: nomesMeses[d.getMonth()] + "/" + String(d.getFullYear()).slice(2),
+      total: 0
+    });
+  }
+
+  for (const t of todasTransacoes) {
+    if (t.tipo !== tipo) {
+      continue;
+    }
+    const chave = t.dataTransacao.slice(0, 7);
+    const mes = meses.find((m) => m.chave === chave);
+    if (mes) {
+      mes.total += Number(t.valor);
+    }
+  }
+
+  return meses;
+}
+
+document.getElementById("periodo").addEventListener("change", atualizarGraficos);

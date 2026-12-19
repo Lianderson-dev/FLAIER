@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLAIER - Contas a pagar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>FLAIER</h1>
+    <div>
+      <a href="index.html">Transações</a>
+      <a href="contas.html">Contas a pagar</a>
+      <span id="apelido"></span>
+      <button id="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 id="titulo-form">Nova conta a pagar</h2>
+    <form id="form-conta">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" required>
+
+      <label for="valor">Valor</label>
+      <input type="number" id="valor" step="0.01" min="0.01" required>
+
+      <label for="vencimento">Vencimento</label>
+      <input type="date" id="vencimento" required>
+
+      <button type="submit" id="btn-salvar">Cadastrar</button>
+      <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+      <p id="mensagem-form"></p>
+    </form>
+
+    <h2>Avisos</h2>
+    <div id="avisos"></div>
+
+    <h2>Contas a pagar</h2>
+    <p id="mensagem"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Vencimento</th>
+          <th>Título</th>
+          <th>Valor</th>
+          <th>Situação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="corpo-tabela"></tbody>
+    </table>
+  </main>
+
+  <div id="modal-excluir" class="modal" hidden>
+    <div class="modal-caixa">
+      <p>Deseja realmente excluir esta conta?</p>
+      <div class="modal-botoes">
+        <button type="button" id="btn-confirmar-exclusao">Sim, excluir</button>
+        <button type="button" id="btn-cancelar-exclusao">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="contas.js"></script>
+</body>
+</html>

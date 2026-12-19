@@ -10,6 +10,8 @@
   <header>
     <h1>FLAIER</h1>
     <div>
+      <a href="index.html">Transações</a>
+      <a href="contas.html">Contas a pagar</a>
       <span id="apelido"></span>
       <button id="btn-sair">Sair</button>
     </div>
@@ -62,7 +64,19 @@
         <span>Saldo</span>
         <strong id="saldo">R$ 0,00</strong>
       </div>
-    </div>    
+    </div>
+    <div class="grafico-topo">
+      <h2>Gráficos</h2>
+      <select id="periodo">
+        <option value="3">Últimos 3 meses</option>
+        <option value="6">Últimos 6 meses</option>
+        <option value="12">Último 1 ano</option>
+      </select>
+    </div>
+
+    <div class="grafico-caixa grafico-grande">
+      <canvas id="graficoGeral"></canvas>
+    </div>
     <table>
       <thead>
         <tr>
@@ -87,7 +101,8 @@
         <button type="button" id="btn-cancelar-exclusao">Cancelar</button>
       </div>
     </div>
-  </div>
+  </div> 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <script src="app.js"></script>
 </body>
